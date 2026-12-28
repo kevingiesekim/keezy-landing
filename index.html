@@ -31,7 +31,7 @@ html,body{margin:0;min-height:100%;background:#25232F;}
 @keyframes keezyDouble{0%,48%,100%{transform:scale(1,1)}16%,23%,68%,75%{transform:scale(1.07,.035)}}
 @keyframes keezyShake{0%,100%{transform:translateX(0) rotate(0)}13%{transform:translateX(-5px) rotate(-5deg)}29%{transform:translateX(5px) rotate(5deg)}46%{transform:translateX(-3.5px) rotate(-3deg)}63%{transform:translateX(2.5px) rotate(2deg)}80%{transform:translateX(-1px) rotate(-.7deg)}}
 #keezy-landing h1{color:#F2EFF2;font:400 clamp(38.4px,5.52vw,48px)/1.4 'Moirai One',sans-serif;letter-spacing:0;margin:28px 0 13px;text-wrap:balance;word-break:keep-all;}
-#keezy-landing .intro{color:#F2EFF2;max-width:580px;font:400 clamp(16.8px,2.4vw,19.2px)/1.8 'Poppins',sans-serif;margin:0;text-wrap:balance;}
+#keezy-landing .intro{color:#F2EFF2;max-width:580px;font:400 clamp(16px,2.25vw,18px)/1.8 'Poppins',sans-serif;margin:0;text-wrap:balance;}
 #keezy-landing .reaction{position:absolute;top:100%;width:100%;max-width:580px;text-wrap:balance;margin:18px 0 0;color:#A9A3AD;font:400 15.6px/1.6 'Poppins',sans-serif;opacity:0;transform:translateY(3px);transition:opacity .18s ease,transform .18s ease;pointer-events:none;}
 #keezy-landing .reaction.visible{opacity:1;transform:translateY(0);}
 @media(max-width:400px){#keezy-landing{padding:70px 18px;}}
@@ -53,7 +53,7 @@ const root=document.getElementById('keezy-landing');
 const eye=root.querySelector('.eye'), message=root.querySelector('.reaction'), reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 let frame=0,previous=0,position={x:0,y:0},target={x:0,y:0},blinkTimer,idleTimer,reactionTimers=[];
 const reactions=[
-  "Personal space, please.",
+  "Personal space is a thing.",
   "Fascinating use of your time.",
   "Feel better now?",
   "Well, that was unnecessary.",
