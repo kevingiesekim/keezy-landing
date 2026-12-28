@@ -28,6 +28,20 @@ html,body{margin:0;min-height:100%;background:#25232F;}
 #keezy-landing .eye.annoyed .globe{clip-path:path('M 0 26 Q 21 39 39 40 Q 59 42 78 34 L 78 78 L 0 78 Z');transition:clip-path .10s cubic-bezier(.2,.8,.3,1);}
 #keezy-landing .eye.annoyed.descending .globe{clip-path:path('M 0 31 Q 21 48 39 46 Q 59 47 78 39 L 78 78 L 0 78 Z');transition:clip-path .06s cubic-bezier(.35,0,.55,1);}
 #keezy-landing .eye.annoyed .look{filter:hue-rotate(-25deg) saturate(.65);transition:filter .10s ease;}
+/* Special "I'm watching you..." reaction */
+#keezy-landing .eye::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse at 30% 18%,#C4CC85 0%,#87975D 48%,#52623B 100%);opacity:0;transition:opacity .16s ease;}
+#keezy-landing .globe::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 35% 25%,#FFF8D6 0%,#E9E4B8 55%,#B8BC87 100%);opacity:0;transition:opacity .16s ease;}
+#keezy-landing .look::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle,#262A18 0 39%,#6F7949 41% 55%,#BCC278 57% 73%,#545D38 75%);opacity:0;transition:opacity .16s ease;}
+#keezy-landing .roz-glasses{position:absolute;z-index:2;width:86px;height:53px;top:26px;left:50%;transform:translateX(-50%);border:4px solid #793C46;border-top-width:5px;border-radius:18% 18% 43% 43% / 22% 22% 65% 65%;box-shadow:inset 0 0 0 1px #F0A58C55,0 2px 3px #34271E55;opacity:0;pointer-events:none;transition:opacity .16s ease;}
+#keezy-landing .roz-glasses::before,#keezy-landing .roz-glasses::after{content:'';position:absolute;top:-5px;width:12px;height:5px;border-radius:3px;background:#793C46;}
+#keezy-landing .roz-glasses::before{left:-7px;transform:rotate(-35deg);}
+#keezy-landing .roz-glasses::after{right:-7px;transform:rotate(35deg);}
+#keezy-landing .eye.roz{background:#798B50;border-color:#D1D88E;box-shadow:0 0 0 5px #BACB6618,0 0 34px #C3D46C65,0 0 68px #B3C56030,inset 0 0 18px #E4E49A45;}
+#keezy-landing .eye.roz::before,#keezy-landing .eye.roz .globe::before,#keezy-landing .eye.roz .look::before,#keezy-landing .eye.roz .roz-glasses{opacity:1;}
+#keezy-landing .eye.roz.annoyed .globe{clip-path:path('M 0 35 Q 21 42 39 43 Q 59 42 78 35 L 78 78 L 0 78 Z');}
+#keezy-landing .eye.roz.annoyed.descending .globe{clip-path:path('M 0 40 Q 21 49 39 49 Q 59 49 78 40 L 78 78 L 0 78 Z');}
+#keezy-landing .eye.roz.annoyed .look{filter:hue-rotate(0deg) saturate(1);}
+@media(prefers-reduced-motion:reduce){#keezy-landing .eye::before,#keezy-landing .globe::before,#keezy-landing .look::before,#keezy-landing .roz-glasses{transition:none!important;}#keezy-landing .eye.roz .globe{clip-path:path('M 0 35 Q 21 42 39 43 Q 59 42 78 35 L 78 78 L 0 78 Z');}}
 @keyframes keezyBlink{0%,100%{transform:scale(1,1)}40%,48%{transform:scale(1.07,.035)}}
 @keyframes keezyDouble{0%,48%,100%{transform:scale(1,1)}16%,23%,68%,75%{transform:scale(1.07,.035)}}
 @keyframes keezyShake{0%,100%{transform:translateX(0) rotate(0)}13%{transform:translateX(-5px) rotate(-5deg)}29%{transform:translateX(5px) rotate(5deg)}46%{transform:translateX(-3.5px) rotate(-3deg)}63%{transform:translateX(2.5px) rotate(2deg)}80%{transform:translateX(-1px) rotate(-.7deg)}}
@@ -43,7 +57,7 @@ html,body{margin:0;min-height:100%;background:#25232F;}
 <main id="keezy-landing" aria-label="Keezy.me landing page">
 
 <div class="landing">
-<button class="eye" type="button" aria-label="Poke the eye"><span class="globe" aria-hidden="true"><span class="look"></span></span></button>
+<button class="eye" type="button" aria-label="Poke the eye"><span class="globe" aria-hidden="true"><span class="look"></span></span><span class="roz-glasses" aria-hidden="true"></span></button>
 <h1>Hey, Keezy here.</h1>
 <p class="intro">Formerly at Apple and Google. Now answering to Wumpus at Discord.</p>
 <p class="reaction" aria-live="polite"></p>
@@ -78,7 +92,8 @@ const reactions=[
   "It's a landing page, not a game.",
   "There's no achievement for this.",
   "Ouch!",
-  "Rude."
+  "Rude.",
+  "I'm watching you..."
 ];
 let remaining=[],lastReaction='';
 function nextReaction(){
@@ -95,6 +110,7 @@ function nextReaction(){
   return lastReaction=remaining.pop();
 }
 function showReaction(phrase){
+  eye.classList.toggle('roz',phrase==="I'm watching you...");
   if(phrase==='Eye beg your pardon.'){
     const emphasis=document.createElement('em');
     emphasis.textContent='Eye';
@@ -109,7 +125,7 @@ function resetGaze(){target={x:0,y:0};if(reduce.matches){cancelAnimationFrame(fr
 function blink(){if(reduce.matches)return;clearTimeout(blinkTimer);eye.classList.add('blink');blinkTimer=setTimeout(()=>eye.classList.remove('blink'),110);}
 function scheduleBlink(){clearTimeout(idleTimer);if(reduce.matches||document.hidden||!root.isConnected)return;idleTimer=setTimeout(()=>{if(!eye.classList.contains('annoyed'))blink();scheduleBlink();},3800+Math.random()*2800);}
 function later(fn,ms){reactionTimers.push(setTimeout(fn,ms));}
-function clearReaction(){reactionTimers.forEach(clearTimeout);reactionTimers=[];clearTimeout(blinkTimer);eye.classList.remove('startled','annoyed','descending','blink','double-blink');message.classList.remove('visible');}
+function clearReaction(){reactionTimers.forEach(clearTimeout);reactionTimers=[];clearTimeout(blinkTimer);eye.classList.remove('startled','annoyed','descending','blink','double-blink','roz');message.classList.remove('visible');}
 root.addEventListener('pointermove',gaze,{passive:true});root.addEventListener('pointerdown',gaze,{passive:true});root.addEventListener('pointerleave',resetGaze);
 eye.addEventListener('click',()=>{clearReaction();clearTimeout(idleTimer);showReaction(nextReaction());message.classList.add('visible');if(!reduce.matches){void eye.offsetWidth;eye.classList.add('startled','double-blink');later(()=>{eye.classList.remove('startled','double-blink');eye.classList.add('annoyed','descending');},220);later(()=>eye.classList.remove('descending'),300);}later(()=>{clearReaction();scheduleBlink();later(()=>{message.textContent='';},220);},2650);});
 window.addEventListener('blur',()=>{resetGaze();clearReaction();message.textContent='';scheduleBlink();});reduce.addEventListener('change',()=>{resetGaze();clearReaction();message.textContent='';scheduleBlink();});
