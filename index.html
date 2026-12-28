@@ -17,15 +17,15 @@ html,body{margin:0;min-height:100%;background:#25232F;}
 #keezy-landing .landing{max-width:640px;width:100%;display:flex;flex-direction:column;align-items:center;position:relative;}
 #keezy-landing .eye{--x:0px;--y:0px;isolation:isolate;position:relative;width:100px;height:100px;display:grid;place-items:center;border:1px solid #CAB3FF9C;border-radius:50%;padding:0;background:#54466C;box-shadow:0 0 0 5px #C5AEFF0B,0 0 30px #C5AEFF35,0 0 70px #C5AEFF15,inset 0 0 17px #C5AEFF42;appearance:none;cursor:pointer;touch-action:manipulation;transition:box-shadow .16s ease,background-color .16s ease,border-color .16s ease;}
 #keezy-landing .eye:hover{box-shadow:0 0 0 5px #C5AEFF12,0 0 34px #C5AEFF4D,0 0 75px #C5AEFF20,inset 0 0 17px #C5AEFF42;}
-#keezy-landing .globe{position:relative;width:78px;height:78px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 36% 27%,#F9F4FF 0%,#E8DDF7 55%,#BCA8E5 100%);box-shadow:inset 0 -4px 9px #4A3A7133,0 0 12px #C5AEFF30;transform-origin:50% 50%;clip-path:path('M 0 0 Q 20 0 39 0 Q 59 0 78 0 L 78 78 L 0 78 Z');transition:clip-path .14s cubic-bezier(.2,.8,.3,1);}
+#keezy-landing .globe{position:relative;width:78px;height:78px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 36% 27%,#F9F4FF 0%,#E8DDF7 55%,#BCA8E5 100%);box-shadow:inset 0 -4px 9px #4A3A7133,0 0 12px #C5AEFF30;transform-origin:50% 50%;clip-path:path('M 0 0 Q 20 0 39 0 Q 59 0 78 0 L 78 78 L 0 78 Z');transition:clip-path .085s cubic-bezier(.2,.8,.3,1);}
 #keezy-landing .look{position:absolute;top:50%;left:50%;width:35px;height:35px;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y)));border-radius:50%;background:radial-gradient(circle,#261D36 0 39%,#7561A5 41% 55%,#B29BE7 57% 73%,#635081 75%);box-shadow:0 0 4px #3B2E6550;}
 #keezy-landing .look::after{content:'';position:absolute;width:9px;height:9px;left:7px;top:5px;border-radius:50%;background:#fff;box-shadow:9px 16px 0 -3px #fff9;}
-#keezy-landing .eye.blink .globe{animation:keezyBlink .13s ease-in-out both;}
-#keezy-landing .eye.double-blink .globe{animation:keezyDouble .27s ease-in-out both;}
-#keezy-landing .eye.startled{animation:keezyShake .28s ease-in-out both;}
+#keezy-landing .eye.blink .globe{animation:keezyBlink .09s ease-in-out both;}
+#keezy-landing .eye.double-blink .globe{animation:keezyDouble .18s ease-in-out both;}
+#keezy-landing .eye.startled{animation:keezyShake .18s ease-in-out both;}
 #keezy-landing .eye.annoyed{background:#75464E;border-color:#F1A2AB;box-shadow:0 0 0 5px #E69AA515,0 0 34px #EF788877,0 0 68px #EF788833,inset 0 0 18px #E69AA52F;}
 #keezy-landing .eye.annoyed .globe{clip-path:path('M 0 26 Q 21 39 39 40 Q 59 42 78 34 L 78 78 L 0 78 Z');}
-#keezy-landing .eye.annoyed.descending .globe{clip-path:path('M 0 31 Q 21 48 39 46 Q 59 47 78 39 L 78 78 L 0 78 Z');transition:clip-path .10s cubic-bezier(.35,0,.55,1);}
+#keezy-landing .eye.annoyed.descending .globe{clip-path:path('M 0 31 Q 21 48 39 46 Q 59 47 78 39 L 78 78 L 0 78 Z');transition:clip-path .065s cubic-bezier(.35,0,.55,1);}
 #keezy-landing .eye.annoyed .look{filter:hue-rotate(335deg) saturate(.65);}
 @keyframes keezyBlink{0%,100%{transform:scale(1,1)}40%,48%{transform:scale(1.07,.035)}}
 @keyframes keezyDouble{0%,48%,100%{transform:scale(1,1)}16%,23%,68%,75%{transform:scale(1.07,.035)}}
@@ -105,12 +105,12 @@ function glide(now){frame=0;if(reduce.matches||!root.isConnected)return;const dt
 function start(){if(!frame&&!reduce.matches){previous=performance.now();frame=requestAnimationFrame(glide);}}
 function gaze(event){if(reduce.matches||event.isPrimary===false)return;const box=eye.getBoundingClientRect(),dx=event.clientX-box.left-box.width/2,dy=event.clientY-box.top-box.height/2,d=Math.hypot(dx,dy),magnitude=15*Math.tanh(d/145);target={x:d?dx/d*magnitude:0,y:d?dy/d*magnitude:0};start();}
 function resetGaze(){target={x:0,y:0};if(reduce.matches){cancelAnimationFrame(frame);frame=0;position={...target};paint();}else start();}
-function blink(){if(reduce.matches)return;clearTimeout(blinkTimer);eye.classList.add('blink');blinkTimer=setTimeout(()=>eye.classList.remove('blink'),140);}
+function blink(){if(reduce.matches)return;clearTimeout(blinkTimer);eye.classList.add('blink');blinkTimer=setTimeout(()=>eye.classList.remove('blink'),100);}
 function scheduleBlink(){clearTimeout(idleTimer);if(reduce.matches||document.hidden||!root.isConnected)return;idleTimer=setTimeout(()=>{if(!eye.classList.contains('annoyed'))blink();scheduleBlink();},3800+Math.random()*2800);}
 function later(fn,ms){reactionTimers.push(setTimeout(fn,ms));}
 function clearReaction(){reactionTimers.forEach(clearTimeout);reactionTimers=[];clearTimeout(blinkTimer);eye.classList.remove('startled','annoyed','descending','blink','double-blink');message.classList.remove('visible');}
 root.addEventListener('pointermove',gaze,{passive:true});root.addEventListener('pointerdown',gaze,{passive:true});root.addEventListener('pointerleave',resetGaze);
-eye.addEventListener('click',()=>{clearReaction();clearTimeout(idleTimer);showReaction(nextReaction());message.classList.add('visible');if(!reduce.matches){void eye.offsetWidth;eye.classList.add('startled','double-blink');later(()=>{eye.classList.remove('startled','double-blink');eye.classList.add('annoyed','descending');},285);later(()=>eye.classList.remove('descending'),395);}later(()=>{clearReaction();scheduleBlink();later(()=>{message.textContent='';},220);},2650);});
+eye.addEventListener('click',()=>{clearReaction();clearTimeout(idleTimer);showReaction(nextReaction());message.classList.add('visible');if(!reduce.matches){void eye.offsetWidth;eye.classList.add('startled','double-blink');later(()=>{eye.classList.remove('startled','double-blink');eye.classList.add('annoyed','descending');},190);later(()=>eye.classList.remove('descending'),260);}later(()=>{clearReaction();scheduleBlink();later(()=>{message.textContent='';},220);},2650);});
 window.addEventListener('blur',()=>{resetGaze();clearReaction();message.textContent='';scheduleBlink();});reduce.addEventListener('change',()=>{resetGaze();clearReaction();message.textContent='';scheduleBlink();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){resetGaze();clearReaction();clearTimeout(idleTimer);message.textContent='';}else scheduleBlink();});scheduleBlink();
 })();
