@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#25232F">
+<meta name="description" content="Hey, Keezy here.">
+<title>Keezy.me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400&amp;family=Moirai+One&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;min-height:100%;background:#25232F;}
+#keezy-landing .eye:focus-visible{outline:2px solid #C5AEFF;outline-offset:7px;}
+#keezy-landing{position:relative;box-sizing:border-box;width:100%;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:70px 24px;text-align:center;background:#25232F;color:#F2EFF2;color-scheme:dark;font-family:'Google Sans',sans-serif;overflow:hidden;}
+#keezy-landing *{box-sizing:border-box;}
+#keezy-landing .landing{max-width:640px;width:100%;display:flex;flex-direction:column;align-items:center;position:relative;}
+#keezy-landing .eye{--x:0px;--y:0px;isolation:isolate;position:relative;width:100px;height:100px;display:grid;place-items:center;border:1px solid #CAB3FF9C;border-radius:50%;padding:0;background:#54466C;box-shadow:0 0 0 5px #C5AEFF0B,0 0 30px #C5AEFF35,0 0 70px #C5AEFF15,inset 0 0 17px #C5AEFF42;appearance:none;cursor:pointer;touch-action:manipulation;transition:box-shadow .16s ease,background-color .16s ease,border-color .16s ease;}
+#keezy-landing .eye:hover{box-shadow:0 0 0 5px #C5AEFF12,0 0 34px #C5AEFF4D,0 0 75px #C5AEFF20,inset 0 0 17px #C5AEFF42;}
+#keezy-landing .globe{position:relative;width:78px;height:78px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 36% 27%,#F9F4FF 0%,#E8DDF7 55%,#BCA8E5 100%);box-shadow:inset 0 -4px 9px #4A3A7133,0 0 12px #C5AEFF30;transform-origin:50% 50%;clip-path:path('M 0 0 Q 20 0 39 0 Q 59 0 78 0 L 78 78 L 0 78 Z');transition:clip-path .14s cubic-bezier(.2,.8,.3,1);}
+#keezy-landing .look{position:absolute;top:50%;left:50%;width:35px;height:35px;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y)));border-radius:50%;background:radial-gradient(circle,#261D36 0 39%,#7561A5 41% 55%,#B29BE7 57% 73%,#635081 75%);box-shadow:0 0 4px #3B2E6550;}
+#keezy-landing .look::after{content:'';position:absolute;width:9px;height:9px;left:7px;top:5px;border-radius:50%;background:#fff;box-shadow:9px 16px 0 -3px #fff9;}
+#keezy-landing .eye.blink .globe{animation:keezyBlink .13s ease-in-out both;}
+#keezy-landing .eye.double-blink .globe{animation:keezyDouble .27s ease-in-out both;}
+#keezy-landing .eye.startled{animation:keezyShake .28s ease-in-out both;}
+#keezy-landing .eye.annoyed{background:#75464E;border-color:#F1A2AB;box-shadow:0 0 0 5px #E69AA515,0 0 34px #EF788877,0 0 68px #EF788833,inset 0 0 18px #E69AA52F;}
+#keezy-landing .eye.annoyed .globe{clip-path:path('M 0 26 Q 21 39 39 40 Q 59 42 78 34 L 78 78 L 0 78 Z');}
+#keezy-landing .eye.annoyed.descending .globe{clip-path:path('M 0 31 Q 21 48 39 46 Q 59 47 78 39 L 78 78 L 0 78 Z');transition:clip-path .10s cubic-bezier(.35,0,.55,1);}
+#keezy-landing .eye.annoyed .look{filter:hue-rotate(335deg) saturate(.65);}
+@keyframes keezyBlink{0%,100%{transform:scale(1,1)}40%,48%{transform:scale(1.07,.035)}}
+@keyframes keezyDouble{0%,48%,100%{transform:scale(1,1)}16%,23%,68%,75%{transform:scale(1.07,.035)}}
+@keyframes keezyShake{0%,100%{transform:translateX(0) rotate(0)}13%{transform:translateX(-5px) rotate(-5deg)}29%{transform:translateX(5px) rotate(5deg)}46%{transform:translateX(-3.5px) rotate(-3deg)}63%{transform:translateX(2.5px) rotate(2deg)}80%{transform:translateX(-1px) rotate(-.7deg)}}
+#keezy-landing h1{color:#F2EFF2;font:400 clamp(38.4px,5.52vw,48px)/1.4 'Moirai One',sans-serif;letter-spacing:0;margin:28px 0 13px;text-wrap:balance;word-break:keep-all;}
+#keezy-landing .intro{color:#F2EFF2;max-width:580px;font:400 clamp(16.8px,2.4vw,19.2px)/1.8 'Google Sans',sans-serif;margin:0;text-wrap:balance;}
+#keezy-landing .reaction{position:absolute;top:100%;width:100%;max-width:580px;text-wrap:balance;margin:18px 0 0;color:#A9A3AD;font:400 15.6px/1.6 'Google Sans',sans-serif;opacity:0;transform:translateY(3px);transition:opacity .18s ease,transform .18s ease;pointer-events:none;}
+#keezy-landing .reaction.visible{opacity:1;transform:translateY(0);}
+@media(max-width:400px){#keezy-landing{padding:70px 18px;}}
+@media(prefers-reduced-motion:reduce){#keezy-landing .eye,#keezy-landing .look,#keezy-landing .globe,#keezy-landing .reaction{transition:none!important;animation:none!important;}}
+</style>
+</head>
+<body>
+<main id="keezy-landing" aria-label="Keezy.me landing page">
+
+<div class="landing">
+<button class="eye" type="button" aria-label="Poke the eye"><span class="globe" aria-hidden="true"><span class="look"></span></span></button>
+<h1>Hey, Keezy here.</h1>
+<p class="intro">Formerly at Apple and Google. Now answering to Wumpus at Discord.</p>
+<p class="reaction" aria-live="polite"></p>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('keezy-landing');
+const eye=root.querySelector('.eye'), message=root.querySelector('.reaction'), reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+let frame=0,previous=0,position={x:0,y:0},target={x:0,y:0},blinkTimer,idleTimer,reactionTimers=[];
+const reactions=[
+  "Personal space is a thing.",
+  "Fascinating use of your time.",
+  "Feel better now?",
+  "Well, that was unnecessary.",
+  "Your parents must be proud.",
+  "Thanks for that, I guess.",
+  "I preferred you a second ago.",
+  "Eye beg your pardon.",
+  "Do I look like a button?",
+  "I have my eye on you.",
+  "That's a cornea violation.",
+  "Great. Now I need eye drops.",
+  "My optometrist will hear about this.",
+  "Look, don't touch.",
+  "I literally saw that coming.",
+  "Incredible. You can click.",
+  "Very productive.",
+  "Riveting stuff.",
+  "Don’t you have other hobbies?",
+  "Go touch grass.",
+  "May your Wi-Fi be unstable.",
+  "It's a landing page, not a game.",
+  "There's no achievement for this.",
+  "Ouch!",
+  "Rude."
+];
+let remaining=[],lastReaction='';
+function nextReaction(){
+  if(!remaining.length){
+    remaining=[...reactions];
+    for(let i=remaining.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [remaining[i],remaining[j]]=[remaining[j],remaining[i]];
+    }
+    if(remaining[remaining.length-1]===lastReaction){
+      [remaining[0],remaining[remaining.length-1]]=[remaining[remaining.length-1],remaining[0]];
+    }
+  }
+  return lastReaction=remaining.pop();
+}
+function showReaction(phrase){
+  if(phrase==='Eye beg your pardon.'){
+    const emphasis=document.createElement('em');
+    emphasis.textContent='Eye';
+    message.replaceChildren(emphasis,' beg your pardon.');
+  }else message.textContent=phrase;
+}
+function paint(){eye.style.setProperty('--x',`${position.x}px`);eye.style.setProperty('--y',`${position.y}px`);}
+function glide(now){frame=0;if(reduce.matches||!root.isConnected)return;const dt=Math.min(80,Math.max(1,now-previous));previous=now;const f=1-Math.pow(.5,dt/36);position.x+=(target.x-position.x)*f;position.y+=(target.y-position.y)*f;if(Math.hypot(target.x-position.x,target.y-position.y)<.025){position={...target};paint();return;}paint();frame=requestAnimationFrame(glide);}
+function start(){if(!frame&&!reduce.matches){previous=performance.now();frame=requestAnimationFrame(glide);}}
+function gaze(event){if(reduce.matches||event.isPrimary===false)return;const box=eye.getBoundingClientRect(),dx=event.clientX-box.left-box.width/2,dy=event.clientY-box.top-box.height/2,d=Math.hypot(dx,dy),magnitude=15*Math.tanh(d/145);target={x:d?dx/d*magnitude:0,y:d?dy/d*magnitude:0};start();}
+function resetGaze(){target={x:0,y:0};if(reduce.matches){cancelAnimationFrame(frame);frame=0;position={...target};paint();}else start();}
+function blink(){if(reduce.matches)return;clearTimeout(blinkTimer);eye.classList.add('blink');blinkTimer=setTimeout(()=>eye.classList.remove('blink'),140);}
+function scheduleBlink(){clearTimeout(idleTimer);if(reduce.matches||document.hidden||!root.isConnected)return;idleTimer=setTimeout(()=>{if(!eye.classList.contains('annoyed'))blink();scheduleBlink();},3800+Math.random()*2800);}
+function later(fn,ms){reactionTimers.push(setTimeout(fn,ms));}
+function clearReaction(){reactionTimers.forEach(clearTimeout);reactionTimers=[];clearTimeout(blinkTimer);eye.classList.remove('startled','annoyed','descending','blink','double-blink');message.classList.remove('visible');}
+root.addEventListener('pointermove',gaze,{passive:true});root.addEventListener('pointerdown',gaze,{passive:true});root.addEventListener('pointerleave',resetGaze);
+eye.addEventListener('click',()=>{clearReaction();clearTimeout(idleTimer);showReaction(nextReaction());message.classList.add('visible');if(!reduce.matches){void eye.offsetWidth;eye.classList.add('startled','double-blink');later(()=>{eye.classList.remove('startled','double-blink');eye.classList.add('annoyed','descending');},285);later(()=>eye.classList.remove('descending'),395);}later(()=>{clearReaction();scheduleBlink();later(()=>{message.textContent='';},220);},2650);});
+window.addEventListener('blur',()=>{resetGaze();clearReaction();message.textContent='';scheduleBlink();});reduce.addEventListener('change',()=>{resetGaze();clearReaction();message.textContent='';scheduleBlink();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){resetGaze();clearReaction();clearTimeout(idleTimer);message.textContent='';}else scheduleBlink();});scheduleBlink();
+})();
+</script>
+</main>
+</body>
+</html>
