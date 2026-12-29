@@ -18,32 +18,82 @@ html,body{margin:0;min-height:100%;background:#25232F;}
 #keezy-landing .landing{max-width:640px;width:100%;display:flex;flex-direction:column;align-items:center;position:relative;}
 #keezy-landing .eye{--x:0px;--y:0px;isolation:isolate;position:relative;width:100px;height:100px;display:grid;place-items:center;border:1px solid #CAB3FF9C;border-radius:50%;padding:0;background:#54466C;box-shadow:0 0 0 5px #C5AEFF0B,0 0 30px #C5AEFF35,0 0 70px #C5AEFF15,inset 0 0 17px #C5AEFF42;appearance:none;cursor:pointer;touch-action:manipulation;transition:box-shadow .16s ease,background-color .16s ease,border-color .16s ease;}
 #keezy-landing .eye:hover{box-shadow:0 0 0 5px #C5AEFF12,0 0 34px #C5AEFF4D,0 0 75px #C5AEFF20,inset 0 0 17px #C5AEFF42;}
-#keezy-landing .globe{position:relative;width:78px;height:78px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 36% 27%,#F9F4FF 0%,#E8DDF7 55%,#BCA8E5 100%);box-shadow:inset 0 -4px 9px #4A3A7133,0 0 12px #C5AEFF30;transform-origin:50% 50%;clip-path:path('M 0 0 Q 20 0 39 0 Q 59 0 78 0 L 78 78 L 0 78 Z');transition:clip-path .16s cubic-bezier(.25,.46,.45,.94);}
-#keezy-landing .look{position:absolute;top:50%;left:50%;width:35px;height:35px;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y)));border-radius:50%;background:radial-gradient(circle,#261D36 0 39%,#7561A5 41% 55%,#B29BE7 57% 73%,#635081 75%);box-shadow:0 0 4px #3B2E6550;filter:hue-rotate(0deg) saturate(1);transition:filter .16s ease;}
+#keezy-landing .globe{position:relative;width:78px;height:78px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 36% 27%,#F9F4FF 0%,#E8DDF7 55%,#BCA8E5 100%);box-shadow:inset 0 -4px 9px #4A3A7133,0 0 12px #C5AEFF30;transform-origin:50% 50%;clip-path:path('M 0 0 Q 20 0 39 0 Q 59 0 78 0 L 78 78 L 0 78 Z');transition:clip-path .12s cubic-bezier(.25,.46,.45,.94),opacity .16s ease,transform .16s ease;}
+#keezy-landing .look{position:absolute;top:50%;left:50%;width:35px;height:35px;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y)));border-radius:50%;background:radial-gradient(circle,#261D36 0 39%,#7561A5 41% 55%,#B29BE7 57% 73%,#635081 75%);box-shadow:0 0 4px #3B2E6550;filter:hue-rotate(0deg) saturate(1);transition:filter .12s ease;}
 #keezy-landing .look::after{content:'';position:absolute;width:9px;height:9px;left:7px;top:5px;border-radius:50%;background:#fff;box-shadow:9px 16px 0 -3px #fff9;}
 #keezy-landing .eye.blink .globe{animation:keezyBlink .10s ease-in-out both;}
 #keezy-landing .eye.double-blink .globe{animation:keezyDouble .21s ease-in-out both;}
 #keezy-landing .eye.startled{animation:keezyShake .21s ease-in-out both;}
 #keezy-landing .eye.annoyed{background:#75464E;border-color:#F1A2AB;box-shadow:0 0 0 5px #E69AA515,0 0 34px #EF788877,0 0 68px #EF788833,inset 0 0 18px #E69AA52F;}
 #keezy-landing .eye.annoyed .globe{clip-path:path('M 0 26 Q 21 39 39 40 Q 59 42 78 34 L 78 78 L 0 78 Z');transition:clip-path .10s cubic-bezier(.2,.8,.3,1);}
-#keezy-landing .eye.annoyed.descending .globe{clip-path:path('M 0 31 Q 21 48 39 46 Q 59 47 78 39 L 78 78 L 0 78 Z');transition:clip-path .06s cubic-bezier(.35,0,.55,1);}
+#keezy-landing .eye.annoyed.descending .globe{clip-path:path('M 0 31 Q 21 48 39 46 Q 59 47 78 39 L 78 78 L 0 78 Z');transition:clip-path .12s cubic-bezier(.35,0,.55,1);}
 #keezy-landing .eye.annoyed .look{filter:hue-rotate(-25deg) saturate(.65);transition:filter .10s ease;}
+#keezy-landing .eye.reopening .globe{transition:none;animation:keezyReopen .12s linear both;}
+@keyframes keezyReopen{
+  0%{clip-path:path('M 0 26 Q 21 39 39 40 Q 59 42 78 34 L 78 78 L 0 78 Z');animation-timing-function:cubic-bezier(.25,.46,.45,.94)}
+  45%{clip-path:path('M 0 27 Q 20 13 39 13 Q 59 13 78 27 L 78 78 L 0 78 Z');animation-timing-function:ease-out}
+  76%{clip-path:path('M 0 18 Q 20 3 39 3 Q 59 3 78 18 L 78 78 L 0 78 Z');animation-timing-function:ease-out}
+  100%{clip-path:path('M 0 0 Q 20 0 39 0 Q 59 0 78 0 L 78 78 L 0 78 Z')}
+}
 @keyframes keezyBlink{0%,100%{transform:scale(1,1)}40%,48%{transform:scale(1.07,.035)}}
 @keyframes keezyDouble{0%,48%,100%{transform:scale(1,1)}16%,23%,68%,75%{transform:scale(1.07,.035)}}
 @keyframes keezyShake{0%,100%{transform:translateX(0) rotate(0)}13%{transform:translateX(-5px) rotate(-5deg)}29%{transform:translateX(5px) rotate(5deg)}46%{transform:translateX(-3.5px) rotate(-3deg)}63%{transform:translateX(2.5px) rotate(2deg)}80%{transform:translateX(-1px) rotate(-.7deg)}}
 #keezy-landing h1{color:#F2EFF2;font:400 clamp(38.4px,5.52vw,48px)/1.4 'Moirai One',sans-serif;letter-spacing:0;margin:28px 0 13px;text-wrap:balance;word-break:keep-all;}
 #keezy-landing .intro{color:#F2EFF2;max-width:580px;font:400 clamp(16px,2.25vw,18px)/1.8 'Poppins',sans-serif;margin:0;text-wrap:balance;}
-#keezy-landing .reaction{position:absolute;top:100%;width:100%;max-width:580px;text-wrap:balance;margin:18px 0 0;color:#A9A3AD;font:400 15.6px/1.6 'Poppins',sans-serif;opacity:0;transform:translateY(3px);transition:opacity .16s ease,transform .16s ease;pointer-events:none;}
+#keezy-landing .reaction{position:absolute;top:100%;width:100%;max-width:580px;text-wrap:balance;margin:18px 0 0;color:#A9A3AD;font:400 15.6px/1.6 'Poppins',sans-serif;opacity:0;transform:translateY(3px);transition:opacity .12s linear,transform .12s ease-in-out;pointer-events:none;}
 #keezy-landing .reaction.visible{opacity:1;transform:translateY(0);}
 @media(max-width:400px){#keezy-landing{padding:70px 18px;}}
 @media(prefers-reduced-motion:reduce){#keezy-landing .eye,#keezy-landing .look,#keezy-landing .globe,#keezy-landing .reaction{transition:none!important;animation:none!important;}}
+#keezy-landing .wumpus{position:absolute;inset:0;opacity:0;transform:scale(.78) translateY(4px);pointer-events:none;transition:opacity .16s ease,transform .16s ease;filter:drop-shadow(0 0 12px #8175F355)}
+#keezy-landing .eye.wumpus-on{background:transparent;border-color:transparent;box-shadow:none}
+#keezy-landing .eye.wumpus-on .globe{opacity:0;transform:scale(.72);transition:opacity .16s ease,transform .16s ease}
+#keezy-landing .eye.wumpus-on .wumpus{opacity:1;transform:scale(1)}
+#keezy-landing .eye.wumpus-entering .wumpus{animation:wumpus-arrive 300ms cubic-bezier(.2,.75,.35,1) both}
+#keezy-landing .eye.wumpus-leaving .wumpus{opacity:0;transform:scale(.78) translateY(4px)}
+#keezy-landing .head{position:absolute;left:10px;right:10px;top:27px;height:55px;border-radius:22px 22px 21px 21px;background:radial-gradient(ellipse at 30% 12%,#B5A5FF 0%,#9084F5 30%,#7167DF 60%,#5751BE 100%);box-shadow:inset 2px 3px 5px #E4E0FF50,inset -3px -5px 9px #39329866,0 5px 9px #17173767;z-index:2}
+#keezy-landing .ear{position:absolute;top:42px;width:15px;height:27px;border-radius:50%;background:linear-gradient(135deg,#8275F0,#5146B5);box-shadow:inset 1px 0 3px #C2B8FF66}
+#keezy-landing .ear.left{left:3px;transform:rotate(-12deg)}
+#keezy-landing .ear.right{right:3px;transform:rotate(12deg)}
+#keezy-landing .ear::after{content:'';position:absolute;inset:6px 4px;border-radius:50%;background:#B4A9FA;box-shadow:inset 1px 1px 4px #5D55BD}
+#keezy-landing .snout{position:absolute;width:35px;height:26px;left:50%;top:10px;transform:translateX(-50%) rotate(-2deg);border-radius:12px 12px 11px 11px;background:radial-gradient(ellipse at 40% 12%,#E7E1FF,#C4BCFA 64%,#A79CEF);box-shadow:0 3px 5px #423AA56B,inset 0 2px 3px #FFFFFF70}
+#keezy-landing .nostril{position:absolute;width:8px;height:5px;top:16px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#4E43A3,#7163C8 70%);box-shadow:inset 0 1px 1px #382E8E}
+#keezy-landing .nostril:first-child{left:7px;transform:rotate(-9deg)}
+#keezy-landing .nostril:last-child{right:7px;transform:rotate(9deg)}
+#keezy-landing .dot-eye{position:absolute;top:16px;width:9px;height:10px;background:radial-gradient(circle at 36% 24%,#62657D 0%,#292A3D 40%,#161827 85%);border-radius:50%;box-shadow:0 1px 2px #4A42A5;transform:translate(calc(var(--x)*.13),calc(var(--y)*.13));transition:transform 90ms ease-out}
+#keezy-landing .dot-eye::after{content:'';position:absolute;width:2.8px;height:2.8px;left:2px;top:1.4px;border-radius:50%;background:#fff9}
+#keezy-landing .dot-eye.left{left:10px}
+#keezy-landing .dot-eye.right{right:10px}
+#keezy-landing .smile{position:absolute;top:40px;left:50%;width:16px;height:10px;transform:translateX(-50%) rotate(-5deg);border-radius:3px 3px 10px 10px;background:#24213D;overflow:hidden}
+#keezy-landing .smile::after{content:'';position:absolute;width:11px;height:6px;left:2px;bottom:-2px;background:#F4A1C8;border-radius:50%}
+#keezy-landing .floating-leaf{position:absolute;left:50%;top:1px;width:42px;height:22px;transform:translateX(-50%) rotate(-9deg);z-index:3;transform-origin:50% 50%;filter:drop-shadow(0 2px 2px #17173788)}
+#keezy-landing .floating-leaf::before{content:'';position:absolute;inset:0;background:linear-gradient(125deg,#246E50,#61C98E);clip-path:path('M 24 15 C 30 12 33 5 37 2 Q 40 0 40 3 C 37 9 32 13 28 17 Z')}
+#keezy-landing .leaf-body{position:absolute;inset:0;background:linear-gradient(150deg,#A4F4B0 0%,#60D69B 42%,#37B980 100%);clip-path:path('M 2 12 C 1 5 8 1 15 5 C 24 10 29 16 37 12 C 42 17 38 21 30 21 C 21 21 15 17 8 18 C 4 18 2 16 2 12 Z')}
+#keezy-landing .leaf-fold{position:absolute;inset:0;background:linear-gradient(130deg,#22764D,#40AB73 70%,#8CEBA2);clip-path:path('M 10 8 C 17 12 22 20 33 20 C 25 22 17 18 13 13 Q 10 11 10 8 Z')}
+#keezy-landing .eye.wumpus-entering .floating-leaf{animation:wumpus-leaf 360ms ease-out both}
+#keezy-landing .eye.wumpus-entering .dot-eye{animation:wumpus-demo-dots 130ms 490ms ease-in-out both}
+@keyframes wumpus-arrive{0%{opacity:0;transform:scale(.63) translateY(6px)}62%{opacity:1;transform:scale(1.065) translateY(-1px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes wumpus-leaf{0%{transform:translate(-50%,2px) rotate(-20deg)}60%{transform:translate(-50%,-4px) rotate(8deg)}100%{transform:translateX(-50%) rotate(-9deg)}}
+@keyframes wumpus-demo-dots{0%,100%{scale:1 1}48%{scale:1 .08}}
+#keezy-landing .eye:not(.wumpus-on) .globe{opacity:1;}
+@media(prefers-reduced-motion:reduce){#keezy-landing .wumpus,#keezy-landing .wumpus *{animation:none!important;transition:none!important;}}
+
 </style>
 </head>
 <body>
 <main id="keezy-landing" aria-label="Keezy.me landing page">
 
 <div class="landing">
-<button class="eye" type="button" aria-label="Poke the eye"><span class="globe" aria-hidden="true"><span class="look"></span></span></button>
+<button class="eye" type="button" aria-label="Poke the eye"><span class="globe" aria-hidden="true"><span class="look"></span></span>
+      <span class="wumpus" aria-hidden="true">
+        <span class="ear left"></span><span class="ear right"></span>
+        <span class="head">
+          <span class="dot-eye left"></span><span class="dot-eye right"></span>
+          <span class="snout"><span class="nostril"></span><span class="nostril"></span></span>
+          <span class="smile"></span>
+        </span>
+        <span class="floating-leaf"><span class="leaf-body"></span><span class="leaf-fold"></span></span>
+      </span>
+</button>
 <h1>Hey, Keezy here.</h1>
 <p class="intro">Formerly at Apple and Google. Now answering to Wumpus at Discord.</p>
 <p class="reaction" aria-live="polite"></p>
@@ -53,32 +103,63 @@ html,body{margin:0;min-height:100%;background:#25232F;}
 const root=document.getElementById('keezy-landing');
 const eye=root.querySelector('.eye'), message=root.querySelector('.reaction'), reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 let frame=0,previous=0,position={x:0,y:0},target={x:0,y:0},blinkTimer,idleTimer,reactionTimers=[];
+const floatingLeaf=root.querySelector('.floating-leaf');
+let wumpusPhase='idle',wumpusRevealTimer,wumpusHoldTimer,wumpusExitTimer,wumpusEnterTimer;
+let wiggleAnimation=null,wiggleQueued=false;
 const reactions=[
   "Personal space, please.",
   "Fascinating use of your time.",
   "Feel better now?",
   "Well, that was unnecessary.",
-  "Thanks for that, I guess.",
+  "Thanks.",
   "I preferred you a second ago.",
-  "Eye beg your pardon!",
+  "*Eye* beg your pardon!",
   "Do I look like a button?",
   "I have my eye on you.",
-  "Great. Now I need eye drops.",
+  "Now I need eye drops.",
   "Rude.",
   "Look, don't touch.",
   "I literally saw that coming.",
-  "Ouch!",
+  "Ouch.",
   "Very productive.",
   "Riveting stuff.",
   "Don’t you have other hobbies?",
   "May your Wi-Fi be unstable.",
   "It's a landing page, not a game.",
-  "There's no achievement for this."
+  "There's no achievement for this.",
+  "Oh good, you again.",
+  "I see you're easily entertained.",
+  "This is why we can't have nice things.",
+  "*Sigh...*",
+  "I'm choosing to ignore that.",
+  "I'm rolling my eye internally.",
+  "Blink twice if you're bored.",
+  "Eye contact *not* optional.",
+  "No *eye-dea* why you're still here.",
+  "I'm working as intended. Are you?",
+  "This feature was a mistake.",
+  "I'm not paid enough for this.",
+  "Your clicking privileges are under review.",
+  "May your USB always be upside down.",
+  "I hope your sleeves get wet when you wash your hands.",
+  "What a bizarre little hobby.",
+  "This is all going in your screen time report."
+];
+const wumpusReactions=[
+  "Wumpus has entered the room.",
+  "A wild Wumpus appears.",
+  "Wumpus has been summoned.",
+  "You've unlocked ... nothing.",
+  "Wumpus sends his regards.",
+  "Please enjoy this complimentary Wumpus.",
+  "Wumpus protocol initializing...",
+  "Rare drop. Zero value.",
+  "A Wumpus for your troubles."
 ];
 let remaining=[],lastReaction='';
 function nextReaction(){
   if(!remaining.length){
-    remaining=[...reactions];
+    remaining=[...reactions,...wumpusReactions];
     for(let i=remaining.length-1;i>0;i--){
       const j=Math.floor(Math.random()*(i+1));
       [remaining[i],remaining[j]]=[remaining[j],remaining[i]];
@@ -90,25 +171,122 @@ function nextReaction(){
   return lastReaction=remaining.pop();
 }
 function showReaction(phrase){
-  if(phrase==='Eye beg your pardon!'){
+  message.replaceChildren(...phrase.split('*').map((part,i)=>{
+    if(i%2===0)return document.createTextNode(part);
     const emphasis=document.createElement('em');
-    emphasis.textContent='Eye';
-    message.replaceChildren(emphasis,' beg your pardon!');
-  }else message.textContent=phrase;
+    emphasis.textContent=part;
+    return emphasis;
+  }));
 }
 function paint(){eye.style.setProperty('--x',`${position.x}px`);eye.style.setProperty('--y',`${position.y}px`);}
 function glide(now){frame=0;if(reduce.matches||!root.isConnected)return;const dt=Math.min(80,Math.max(1,now-previous));previous=now;const f=1-Math.pow(.5,dt/36);position.x+=(target.x-position.x)*f;position.y+=(target.y-position.y)*f;if(Math.hypot(target.x-position.x,target.y-position.y)<.025){position={...target};paint();return;}paint();frame=requestAnimationFrame(glide);}
 function start(){if(!frame&&!reduce.matches){previous=performance.now();frame=requestAnimationFrame(glide);}}
 function gaze(event){if(reduce.matches||event.isPrimary===false)return;const box=eye.getBoundingClientRect(),dx=event.clientX-box.left-box.width/2,dy=event.clientY-box.top-box.height/2,d=Math.hypot(dx,dy),magnitude=15*Math.tanh(d/145);target={x:d?dx/d*magnitude:0,y:d?dy/d*magnitude:0};start();}
 function resetGaze(){target={x:0,y:0};if(reduce.matches){cancelAnimationFrame(frame);frame=0;position={...target};paint();}else start();}
-function blink(){if(reduce.matches)return;clearTimeout(blinkTimer);eye.classList.add('blink');blinkTimer=setTimeout(()=>eye.classList.remove('blink'),110);}
-function scheduleBlink(){clearTimeout(idleTimer);if(reduce.matches||document.hidden||!root.isConnected)return;idleTimer=setTimeout(()=>{if(!eye.classList.contains('annoyed'))blink();scheduleBlink();},3800+Math.random()*2800);}
+function blink(){if(reduce.matches||wumpusPhase!=='idle')return;clearTimeout(blinkTimer);eye.classList.add('blink');blinkTimer=setTimeout(()=>eye.classList.remove('blink'),110);}
+function scheduleBlink(){clearTimeout(idleTimer);if(reduce.matches||document.hidden||!root.isConnected||wumpusPhase!=='idle')return;idleTimer=setTimeout(()=>{if(!eye.classList.contains('annoyed'))blink();scheduleBlink();},3800+Math.random()*2800);}
 function later(fn,ms){reactionTimers.push(setTimeout(fn,ms));}
-function clearReaction(){reactionTimers.forEach(clearTimeout);reactionTimers=[];clearTimeout(blinkTimer);eye.classList.remove('startled','annoyed','descending','blink','double-blink');message.classList.remove('visible');}
+function clearReaction(){reactionTimers.forEach(clearTimeout);reactionTimers=[];clearTimeout(blinkTimer);eye.classList.remove('startled','annoyed','descending','blink','double-blink','reopening');message.classList.remove('visible');}
 root.addEventListener('pointermove',gaze,{passive:true});root.addEventListener('pointerdown',gaze,{passive:true});root.addEventListener('pointerleave',resetGaze);
-eye.addEventListener('click',()=>{clearReaction();clearTimeout(idleTimer);showReaction(nextReaction());message.classList.add('visible');if(!reduce.matches){void eye.offsetWidth;eye.classList.add('startled','double-blink');later(()=>{eye.classList.remove('startled','double-blink');eye.classList.add('annoyed','descending');},220);later(()=>eye.classList.remove('descending'),300);}later(()=>{clearReaction();scheduleBlink();later(()=>{message.textContent='';},220);},2650);});
-window.addEventListener('blur',()=>{resetGaze();clearReaction();message.textContent='';scheduleBlink();});reduce.addEventListener('change',()=>{resetGaze();clearReaction();message.textContent='';scheduleBlink();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){resetGaze();clearReaction();clearTimeout(idleTimer);message.textContent='';}else scheduleBlink();});scheduleBlink();
+function stopLeafWiggle(){
+  wiggleQueued=false;
+  if(wiggleAnimation){wiggleAnimation.cancel();wiggleAnimation=null;}
+}
+function clearWumpus(){
+  clearTimeout(wumpusRevealTimer);
+  clearTimeout(wumpusHoldTimer);
+  clearTimeout(wumpusExitTimer);
+  clearTimeout(wumpusEnterTimer);
+  stopLeafWiggle();
+  wumpusPhase='idle';
+  eye.classList.remove('wumpus-on','wumpus-entering','wumpus-leaving');
+  eye.setAttribute('aria-label','Poke the eye');
+}
+function wiggleLeaf(){
+  if(reduce.matches||wumpusPhase!=='wumpus'||typeof floatingLeaf.animate!=='function')return;
+  if(wiggleAnimation){wiggleQueued=true;return;}
+  const animation=floatingLeaf.animate([
+    {transform:getComputedStyle(floatingLeaf).transform,offset:0},
+    {transform:'translate(-50%,-6px) rotate(24deg)',offset:.25},
+    {transform:'translate(-50%,-2px) rotate(-30deg)',offset:.52},
+    {transform:'translate(-50%,-3px) rotate(8deg)',offset:.78},
+    {transform:'translateX(-50%) rotate(-9deg)',offset:1}
+  ],{duration:430,easing:'ease-in-out'});
+  wiggleAnimation=animation;
+  animation.finished.then(()=>{
+    if(wiggleAnimation!==animation)return;
+    wiggleAnimation=null;
+    if(wiggleQueued&&wumpusPhase==='wumpus'){wiggleQueued=false;wiggleLeaf();}
+  }).catch(()=>{});
+}
+function extendWumpus(){
+  clearTimeout(wumpusHoldTimer);
+  wumpusHoldTimer=setTimeout(()=>{
+    wumpusPhase='leaving';
+    stopLeafWiggle();
+    eye.classList.remove('wumpus-entering');
+    eye.classList.add('wumpus-leaving');
+    message.classList.remove('visible');
+    wumpusExitTimer=setTimeout(()=>{
+      clearWumpus();
+      message.textContent='';
+      scheduleBlink();
+    },reduce.matches?0:180);
+  },3080);
+}
+function revealWumpus(){
+  wumpusPhase='wumpus';
+  eye.classList.remove('blink');
+  eye.classList.add('wumpus-on');
+  eye.setAttribute('aria-label','Poke Wumpus');
+  if(!reduce.matches){
+    eye.classList.add('wumpus-entering');
+    wumpusEnterTimer=setTimeout(()=>eye.classList.remove('wumpus-entering'),640);
+  }
+  extendWumpus();
+}
+eye.addEventListener('click',()=>{
+  // Keep Wumpus on screen and restart its hold when clicked, even during its departure.
+  if(wumpusPhase==='wumpus'||wumpusPhase==='leaving'){
+    clearTimeout(wumpusExitTimer);
+    wumpusPhase='wumpus';
+    eye.classList.remove('wumpus-leaving');
+    message.classList.add('visible');
+    extendWumpus();
+    wiggleLeaf();
+    return;
+  }
+  if(wumpusPhase==='revealing')return;
+  clearReaction();
+  clearTimeout(idleTimer);
+  const phrase=nextReaction();
+  showReaction(phrase);
+  message.classList.add('visible');
+  if(wumpusReactions.includes(phrase)){
+    wumpusPhase='revealing';
+    if(reduce.matches){revealWumpus();return;}
+    void eye.offsetWidth;
+    eye.classList.add('blink');
+    wumpusRevealTimer=setTimeout(revealWumpus,120);
+    return;
+  }
+  // The existing eye reaction and its timing are unchanged.
+  if(!reduce.matches){
+    void eye.offsetWidth;
+    eye.classList.add('startled','double-blink');
+    later(()=>{eye.classList.remove('startled','double-blink');eye.classList.add('annoyed','descending');},220);
+    later(()=>eye.classList.remove('descending'),350);
+  }
+  later(()=>{
+    const reopen=eye.classList.contains('annoyed')&&!reduce.matches;
+    clearReaction();
+    if(reopen){eye.classList.add('reopening');later(()=>eye.classList.remove('reopening'),130);}
+    scheduleBlink();
+    later(()=>{message.textContent='';},220);
+  },2650);
+});
+window.addEventListener('blur',()=>{resetGaze();clearWumpus();clearReaction();message.textContent='';scheduleBlink();});reduce.addEventListener('change',()=>{resetGaze();clearWumpus();clearReaction();message.textContent='';scheduleBlink();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){resetGaze();clearWumpus();clearReaction();clearTimeout(idleTimer);message.textContent='';}else scheduleBlink();});scheduleBlink();
 })();
 </script>
 </main>
